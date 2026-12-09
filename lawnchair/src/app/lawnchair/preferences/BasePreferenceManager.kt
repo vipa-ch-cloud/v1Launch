@@ -152,6 +152,7 @@ sealed class BasePreferenceManager(private val context: Context) : SharedPrefere
         protected abstract fun stringify(value: T): String
     }
 
+    @androidx.compose.runtime.Stable
     inner class StringPref(
         key: String,
         defaultValue: String,

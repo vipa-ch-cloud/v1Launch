@@ -13,6 +13,8 @@ import android.content.Intent.ACTION_TIMEZONE_CHANGED
 import android.content.Intent.ACTION_TIME_CHANGED
 import android.content.Intent.ACTION_TIME_TICK
 import android.content.IntentFilter
+import android.graphics.Color
+import android.graphics.drawable.AdaptiveIconDrawable
 import android.content.pm.ApplicationInfo
 import android.content.pm.ComponentInfo
 import android.content.pm.LauncherApps
@@ -161,11 +163,21 @@ class LawnchairIconProvider @Inject constructor(
         val iconPackIcon = iconPackEntry?.let { iconPackProvider.getDrawable(it, iconDpi, user) }
         val baseIcon = iconPackIcon ?: super.getIcon(info, appInfo, iconDpi)
 
+        if (prefs.transparentIcons.get()) {
+            return stripAdaptiveBackground(baseIcon)
+        }
+
         if (!themedIconsEnabled || iconEntry == null) {
             return baseIcon
         }
 
         return resolveThemedIcon(packageName, componentName, iconEntry, iconDpi) ?: baseIcon
+    }
+
+    private fun stripAdaptiveBackground(icon: Drawable): Drawable {
+        if (icon !is AdaptiveIconDrawable) return icon
+        val foreground = icon.foreground ?: return icon
+        return CustomAdaptiveIconDrawable(Color.TRANSPARENT.toDrawable(), foreground)
     }
 
     private fun resolveThemedIcon(
@@ -237,6 +249,7 @@ class LawnchairIconProvider @Inject constructor(
             "ti=${prefs.themedIcons.get()}," +
             "dti=${prefs.drawerThemedIcons.get()}," +
             "fm=${prefs.forceIconMonochrome.get()}," +
+            "tr=${prefs.transparentIcons.get()}," +
             "ov=$overrideState"
     }
 

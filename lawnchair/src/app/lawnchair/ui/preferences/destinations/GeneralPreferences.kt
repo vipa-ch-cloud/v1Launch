@@ -154,6 +154,11 @@ fun GeneralPreferences(modifier: Modifier = Modifier) {
                     IconShapePreview(iconShape = iconShapeAdapter.state.value)
                 },
             )
+            SwitchPreference(
+                adapter = prefs.transparentIcons.getAdapter(),
+                label = stringResource(id = R.string.transparent_icons_label),
+                description = stringResource(id = R.string.transparent_icons_description),
+            )
             NavigationActionPreference(
                 label = stringResource(id = R.string.advanced_icon_settings_title),
                 destination = GeneralAdvancedIcons,

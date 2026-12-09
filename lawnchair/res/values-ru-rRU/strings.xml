@@ -254,7 +254,7 @@
     Notifications
 
     -->
-    <string name="set_default_launcher_tip">Для доступа к ярлыкам и доп. функциям, установите Lawnchair в качестве лаунчера по умолчанию</string>
+    <string name="set_default_launcher_tip">Для доступа к ярлыкам и доп. функциям, установите v1Launch в качестве лаунчера по умолчанию</string>
     <string name="notification_dots">Включить Точки уведомлений</string>
     <string name="show_notification_count">Отображать счётчик уведомлений</string>
     <string name="notification_dots_color">Цвет Точек уведомлений</string>
@@ -452,11 +452,11 @@
     <string name="torch_status_on">Фонарик включен</string>
     <string name="torch_action_off">Нажмите, чтобы выключить</string>
     <!-- Onboarding strings -->
-    <string name="onboarding_open_settings_title">Настройка Lawnchair</string>
+    <string name="onboarding_open_settings_title">Настройка v1Launch</string>
     <string name="onboarding_open_settings_subtitle">Используйте долгое нажатие на главном экране, чтобы открыть его настройки.</string>
-    <string name="onboarding_major_upgrade_title">Встречайте новый Lawnchair</string>
+    <string name="onboarding_major_upgrade_title">Встречайте новый v1Launch</string>
     <string name="onboarding_major_upgrade_subtitle">Что нового?</string>
-    <string name="onboarding_welcome">Добро пожаловать в Lawnchair!</string>
+    <string name="onboarding_welcome">Добро пожаловать в v1Launch!</string>
     <string name="onboarding_swipe_up">Смахните вверх, чтобы открыть Меню приложений</string>
     <!-- Smartspacer strings -->
     <string name="maximum_number_of_targets">Макс. кол-во целей</string>
@@ -871,4 +871,6 @@
     <string name="lawnchair_actions">Команды</string>
     <string name="lawnchair_action_failed">Не удалось выполнить команду</string>
     <string name="please_wait">Пожалуйста, подождите…</string>
+    <string name="transparent_icons_label">Прозрачные иконки</string>
+    <string name="transparent_icons_description">Убирает фон адаптивных иконок, остаётся только передний слой. Заменяет тематические иконки.</string>
 </resources>
