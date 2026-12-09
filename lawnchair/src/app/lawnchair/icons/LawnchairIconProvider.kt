@@ -177,7 +177,23 @@ class LawnchairIconProvider @Inject constructor(
     private fun stripAdaptiveBackground(icon: Drawable): Drawable {
         if (icon !is AdaptiveIconDrawable) return icon
         val foreground = icon.foreground ?: return icon
+        if (isDrawableBlank(foreground)) return icon
         return CustomAdaptiveIconDrawable(Color.TRANSPARENT.toDrawable(), foreground)
+    }
+
+    private fun isDrawableBlank(drawable: Drawable): Boolean {
+        val size = 48
+        val bitmap = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888)
+        val canvas = android.graphics.Canvas(bitmap)
+        val copy = drawable.constantState?.newDrawable()?.mutate() ?: drawable
+        val oldBounds = copy.copyBounds()
+        copy.setBounds(0, 0, size, size)
+        copy.draw(canvas)
+        copy.bounds = oldBounds
+        val pixels = IntArray(size * size)
+        bitmap.getPixels(pixels, 0, size, 0, 0, size, size)
+        bitmap.recycle()
+        return pixels.count { (it ushr 24) > 16 } < 12
     }
 
     private fun resolveThemedIcon(

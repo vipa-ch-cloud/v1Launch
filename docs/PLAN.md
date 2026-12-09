@@ -11,7 +11,7 @@ Rules for every session
 
 Items
 - [x] 0. Baseline: `tools/cloud-setup.sh`, then the debug build passes.
-- [ ] 1. Transparent icons: option to drop the adaptive icon background (foreground layer only), no tinting.
+- [x] 1. Transparent icons: option to drop the adaptive icon background (foreground layer only), no tinting.
 - [ ] 1b. Import from the previous launcher: on first run offer to copy the home screen layout (apps, folders, hotseat; widgets where binding is allowed) from the default launcher. With root read its launcher.db (`su`), without root use its settings provider if permitted. Map into our DB, never touch the source launcher.
 - [ ] 1c. App drawer smart categories (Nothing style): auto-sorted category folders built on Lawnchair's flowerpot categories; drag an app from one category to another; user-made, renamed, reordered and deleted categories; per-app manual override that survives reinstall.
 - [ ] 2. Any theme colour: free HSV/hex seed picker feeding the Material colour scheme (not only presets).
@@ -27,3 +27,4 @@ Items
 Log
 - 2026-12-09: item 0 done, base debug build passes locally (JDK 25, ~2 min warm). On-device check pending.
 - 2026-12-09: item 1 implemented (pref `pref_transparentIcons`, switch in Settings > General > Icons, en/ru strings, onboarding branding -> v1Launch). Build passes. NOT ticked: on-device check pending (Wi-Fi adb went offline). Check: enable switch, adaptive icons show foreground only, themed icons off while on. Also needed @Stable on BasePreferenceManager.StringPref: debug build crashed on launch with NoSuchFieldError $stable (Kotlin 2.4.21 compose plugin), unverified fix.
+- 2026-12-09: item 1 verified on device (home, hotseat, drawer). Fixed black discs (shader bitmap drawColor(BLACK) + shadow), blank-foreground fallback (Chrome), removed announcement/debug cards from settings.
