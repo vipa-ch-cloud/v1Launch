@@ -10,7 +10,7 @@ Rules for every session
 - Do not add `.github/workflows` (the push token lacks the `workflow` scope).
 
 Items
-- [ ] 0. Baseline: `tools/cloud-setup.sh`, then the debug build passes.
+- [x] 0. Baseline: `tools/cloud-setup.sh`, then the debug build passes.
 - [ ] 1. Transparent icons: option to drop the adaptive icon background (foreground layer only), no tinting.
 - [ ] 2. Any theme colour: free HSV/hex seed picker feeding the Material colour scheme (not only presets).
 - [ ] 3. Icon stretching: resize/stretch a single home screen icon by drag handles (width and height, multiple cells).
@@ -23,3 +23,4 @@ Items
 - [ ] 10. Extras: gestures, hidden/locked apps, layout backup/restore, per-folder styling.
 
 Log
+- 2026-12-09: item 0 done, base debug build passes locally (JDK 25, ~2 min warm). On-device check pending.
